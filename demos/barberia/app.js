@@ -7,5 +7,5 @@ event.preventDefault();
 if(!form.reportValidity())return;
 const data=new FormData(form);
 const text=`Hola, quiero consultar disponibilidad para: ${data.get('servicio')}. Nombre: ${data.get('nombre')}. Día preferido: ${data.get('fecha')}. Horario: ${data.get('hora')}.`;
-window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank','noopener');
+window.open(`https://wa.me/5492617197579?text=${encodeURIComponent(text)}`,'_blank','noopener');
 });
