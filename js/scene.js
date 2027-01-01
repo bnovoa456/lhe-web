@@ -77,7 +77,8 @@ if (canvas) {
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
     loader.setDRACOLoader(dracoLoader);
-    loader.load('/models/lhe-abstract-sculpture.glb', (gltf) => {
+    const modelUrl = new URL('../public/models/lhe-abstract-sculpture.glb', import.meta.url).href;
+    loader.load(modelUrl, (gltf) => {
       const model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);
       const size = bounds.getSize(new THREE.Vector3());
