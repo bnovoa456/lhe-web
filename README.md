@@ -8,6 +8,7 @@ Sitio oficial de LHE, agencia de desarrollo web y soluciones digitales con demos
 - CSS responsive
 - JavaScript sin librerías
 - Node.js para el servidor local y scripts de build
+- Three.js y GSAP/ScrollTrigger para la escena 3D
 
 ## Requisitos
 

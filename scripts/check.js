@@ -16,10 +16,23 @@ for (const route of routes) {
       console.error(`Falta title: ${route}`);
       errors++;
     }
+
     if (!/<meta name="description"/.test(html)) {
       console.error(`Falta meta description: ${route}`);
       errors++;
     }
+  }
+}
+
+const sculpture = path.join(root, 'public', 'models', 'lhe-abstract-sculpture.glb');
+if (!fs.existsSync(sculpture)) {
+  console.error('Falta el modelo 3D: public/models/lhe-abstract-sculpture.glb');
+  errors++;
+} else {
+  const header = fs.readFileSync(sculpture).subarray(0, 4).toString('ascii');
+  if (header !== 'glTF') {
+    console.error('El archivo 3D no tiene una cabecera GLB válida.');
+    errors++;
   }
 }
 
