@@ -43,5 +43,5 @@ form?.addEventListener('submit', (event) => {
     'Proyecto:',
     data.get('mensaje')
   ].join('\n');
-  window.location.href = `mailto:novoabautistaa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:lhe.desarrolloweb@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
