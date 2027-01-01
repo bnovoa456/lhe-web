@@ -122,7 +122,7 @@ if (canvas) {
       { id: 'proyectos', x: 1.38, y: -0.05, z: 0.15, scale: 1.14, rx: -0.08, ry: 2.55, rz: 0.08, opacity: 0.88, cameraX: 0, cameraY: -0.08, cameraZ: 7.7, light: 1.22 },
       { id: 'demos', x: 3.45, y: 0.04, z: -0.1, scale: 0.7, rx: 0.06, ry: 3.15, rz: -0.04, opacity: 0.2, cameraX: 0, cameraY: 0.04, cameraZ: 8.8, light: 0.72 },
       { id: 'nosotros', x: -1.9, y: 0.02, z: -0.25, scale: 0.68, rx: -0.05, ry: 4.05, rz: 0.02, opacity: 0.28, cameraX: -0.12, cameraY: 0.02, cameraZ: 9.1, light: 0.56 },
-      { id: 'contacto', x: -2.45, y: -0.1, z: -0.5, scale: 0.58, rx: 0.03, ry: 5.1, rz: -0.08, opacity: 0.2, cameraX: 0.1, cameraY: -0.1, cameraZ: 9.6, light: 0.48 }
+      { id: 'contacto', x: -3.35, y: -1.5, z: -0.35, scale: 0.48, rx: -0.12, ry: 6.46, rz: 0.03, opacity: 0.9, cameraX: -0.3, cameraY: -0.2, cameraZ: 9.6, light: 0.7 }
     ];
 
     function waypointFor(element) {

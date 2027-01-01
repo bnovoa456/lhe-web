@@ -1,0 +1,43 @@
+.demo-restaurante .hero {
+  background-image:
+    linear-gradient(90deg, rgba(20, 10, 8, .78), rgba(20, 10, 8, .12)),
+    url("../img/restaurante/platillo1.jpg");
+}
+
+.demo-cafeteria .product-photo {
+  display: block;
+  width: 100%;
+  height: 130px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.demo-barberia .hero-photo {
+  background-image: url("../img/barberia/barbapremium.jpg");
+}
+
+.demo-barberia .portrait-a {
+  background-image: url("../img/barberia/barberotomas1.avif");
+}
+
+.demo-barberia .portrait-b {
+  background-image: url("../img/barberia/barbero2.jpg");
+}
+
+.demo-barberia .gallery-grid {
+  height: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 220px;
+}
+
+@media (max-width: 720px) {
+  .demo-barberia .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+  }
+
+  .demo-barberia .gallery-grid img:nth-child(2) {
+    display: block;
+  }
+}

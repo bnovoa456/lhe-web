@@ -12,6 +12,8 @@ const types = {
   '.mp4': 'video/mp4',
   '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8',
+  '.avif': 'image/avif',
+  '.webp': 'image/webp',
   '.glb': 'model/gltf-binary',
   '.gltf': 'model/gltf+json'
 };

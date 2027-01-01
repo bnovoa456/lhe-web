@@ -393,7 +393,7 @@ section[id], header[id] { scroll-margin-top: 90px; }
 .faq-list details[open] summary span { transform: rotate(45deg); }
 .faq-list details p { max-width: 590px; margin: -2px 30px 22px 0; color: #989ca5; font-size: 12px; }
 
-.contact-section { position: relative; overflow: hidden; padding: 122px 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 15% 15%,rgba(44,62,119,.14),transparent 39%),rgba(11,12,15,.9); }
+.contact-section { position: relative; overflow: hidden; padding: 122px 0; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 15% 15%,rgba(44,62,119,.14),transparent 39%),rgba(11,12,15,.8); }
 .contact-section::after { position: absolute; top: -45%; left: -22%; width: 65vw; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.04); border-radius: 50%; box-shadow: 0 0 0 5vw rgba(255,255,255,.012); content: ""; pointer-events: none; }
 .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 9%; }
 .contact-grid h2 { max-width: 610px; margin: 0 0 18px; font-size: clamp(43px,5.4vw,68px); line-height: 1; }
@@ -421,7 +421,7 @@ section[id], header[id] { scroll-margin-top: 90px; }
 .contact-form textarea { min-height: 100px; resize: vertical; }
 .contact-form .button { width: 100%; cursor: pointer; }
 .form-note { margin: 10px 0 0; color: #a4a8b1; font-size: 12px; }
-footer { border-top: 1px solid var(--line); background: rgba(8,9,11,.92); }
+footer { border-top: 1px solid var(--line); background: rgba(8,9,11,.82); }
 .footer-row { display: flex; min-height: 100px; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-row .brand-logo { width: 95px; height: 34px; }
 .footer-row p, .footer-row > a:last-child { color: #a4a8b1; font-size: 13px; }
