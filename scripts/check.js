@@ -36,7 +36,7 @@ for (const route of routes) {
 
 const models = [
   'gold_dragon_coin_001_rag.glb',
-  'coffe cup.glb',
+  'coffecup.glb',
   'aiphone_15_pro_-_low_poly_smartphone.glb',
   'red_wine_bottle__black__gold_label.glb',
   'perfume_bottle.glb'

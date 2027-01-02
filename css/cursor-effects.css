@@ -1,0 +1,91 @@
+@media (pointer: fine) and (hover: hover) {
+  html.yoko-custom-cursor,
+  html.yoko-custom-cursor body,
+  html.yoko-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.yoko-custom-cursor input,
+  html.yoko-custom-cursor textarea,
+  html.yoko-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  .yoko-cursor {
+    position: fixed;
+    z-index: 2147483647;
+    top: 0;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(238, 241, 255, .8);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(115, 149, 255, .15), transparent 68%);
+    box-shadow: 0 0 18px rgba(93, 131, 255, .15);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(var(--cursor-x, -50px), var(--cursor-y, -50px), 0) translate(-50%, -50%);
+    transition: width .18s ease, height .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    will-change: transform;
+  }
+
+  .yoko-cursor.is-visible { opacity: 1; }
+  .yoko-cursor.is-link { width: 38px; height: 38px; border-color: #a9bdff; background: rgba(93, 131, 255, .12); }
+  .yoko-cursor.is-down { width: 19px; height: 19px; background: rgba(154, 177, 255, .28); }
+}
+
+.yoko-water-ripple {
+  position: fixed;
+  z-index: 2147483646;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(174, 195, 255, .8);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(116, 150, 255, .32), transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: yoko-water-ripple .8s cubic-bezier(.14,.64,.32,1) both;
+}
+
+.yoko-water-ripple::before,
+.yoko-water-ripple::after {
+  position: absolute;
+  inset: -2px;
+  border: 1px solid rgba(174, 195, 255, .6);
+  border-radius: 50%;
+  content: "";
+  animation: yoko-water-ring .8s cubic-bezier(.14,.64,.32,1) both;
+}
+
+.yoko-water-ripple::after { animation-delay: .12s; }
+
+@keyframes yoko-water-ripple {
+  30% { border-radius: 44% 56% 53% 47%; }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(5.4) rotate(24deg); }
+}
+
+@keyframes yoko-water-ring {
+  to { opacity: 0; transform: scale(4.8); }
+}
+
+.yoko-demo-seal {
+  position: relative;
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  overflow: hidden;
+  padding: 22px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  background: radial-gradient(ellipse at 50% 55%, rgba(153, 116, 53, .16), transparent 58%);
+  color: #e8e4da;
+  text-align: center;
+}
+
+.yoko-demo-seal__canvas { width: min(100%, 310px); height: 245px; }
+.yoko-demo-seal__caption { margin: -12px 0 0; color: #75613d; font: 10px/1.5 "IBM Plex Mono", "DM Mono", monospace; letter-spacing: .22em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yoko-water-ripple,
+  .yoko-water-ripple::before,
+  .yoko-water-ripple::after { animation-duration: .01ms; }
+}

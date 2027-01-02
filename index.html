@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/redesign.css">
+  <link rel="stylesheet" href="css/cursor-effects.css">
 </head>
 <body>
-  <canvas class="webgl-scene" aria-hidden="true"></canvas>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" id="inicio">
     <nav class="nav container" aria-label="Navegación principal">
@@ -107,7 +107,7 @@
                 <div class="film-progress" id="film-progress" role="progressbar" aria-label="Progreso de exploración del video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="film-progress-fill"></span></div>
               </div>
               <output class="film-percent" id="film-percent">00%</output>
-              <span class="film-watch-note" id="film-watch-note">Completá el video para continuar</span>
+              <span class="film-watch-note" id="film-watch-note">Podés seguir después de 0,5 s</span>
             </div>
           </div>
           <div class="film-light" id="film-light" aria-hidden="true"></div>
@@ -117,10 +117,25 @@
 
     <section class="section container demos-section" id="demos">
       <div class="section-heading reveal"><p class="eyebrow"><span></span> Demos conceptuales</p><h2>Elegí por dónde <em>empezar.</em></h2></div>
-      <div class="demo-grid">
-        <a class="demo-card reveal" href="demos/restaurante/"><img src="public/images/restaurant.jpg" alt="Plato de cocina contemporánea en la demo Sazón" loading="lazy"><span class="demo-card-title"><b>Sazón</b><span>Restaurante <i aria-hidden="true">↗</i></span></span></a>
-        <a class="demo-card reveal" href="demos/cafeteria/"><img src="public/images/cafe.jpg" alt="Café de especialidad en la demo Órbita" loading="lazy"><span class="demo-card-title"><b>Órbita</b><span>Cafetería <i aria-hidden="true">↗</i></span></span></a>
-        <a class="demo-card reveal" href="demos/barberia/"><img src="public/images/barber.jpg" alt="Interior de barbería en la demo North" loading="lazy"><span class="demo-card-title"><b>North</b><span>Barbería <i aria-hidden="true">↗</i></span></span></a>
+      <div class="demo-grid" id="demo-grid">
+        <a class="demo-card demo-folder reveal" href="demos/restaurante/" aria-label="Abrir la demo Sazón, restaurante">
+          <span class="demo-folder__tab" aria-hidden="true"></span>
+          <span class="demo-folder__back" aria-hidden="true"></span>
+          <span class="demo-folder__paper" aria-hidden="true"><img src="public/images/restaurant.jpg" alt="" loading="lazy"></span>
+          <span class="demo-folder__front"><span class="demo-folder__serial">01 / SAZÓN</span><b>RESTAURANTE</b><span class="demo-folder__action">Explorar demo <i aria-hidden="true">↗</i></span></span>
+        </a>
+        <a class="demo-card demo-folder reveal" href="demos/cafeteria/" aria-label="Abrir la demo Órbita, cafetería">
+          <span class="demo-folder__tab" aria-hidden="true"></span>
+          <span class="demo-folder__back" aria-hidden="true"></span>
+          <span class="demo-folder__paper" aria-hidden="true"><img src="public/images/cafe.jpg" alt="" loading="lazy"></span>
+          <span class="demo-folder__front"><span class="demo-folder__serial">02 / ÓRBITA</span><b>CAFETERÍA</b><span class="demo-folder__action">Explorar demo <i aria-hidden="true">↗</i></span></span>
+        </a>
+        <a class="demo-card demo-folder reveal" href="demos/barberia/" aria-label="Abrir la demo North, barbería">
+          <span class="demo-folder__tab" aria-hidden="true"></span>
+          <span class="demo-folder__back" aria-hidden="true"></span>
+          <span class="demo-folder__paper" aria-hidden="true"><img src="public/images/barber.jpg" alt="" loading="lazy"></span>
+          <span class="demo-folder__front"><span class="demo-folder__serial">03 / NORTH</span><b>BARBERÍA</b><span class="demo-folder__action">Explorar demo <i aria-hidden="true">↗</i></span></span>
+        </a>
       </div>
     </section>
 
@@ -128,10 +143,10 @@
       <div class="container">
         <div class="suite-preview-heading"><div><p class="eyebrow"><span></span> Experiencias interactivas</p><h2>Cuatro ideas.<br><em>Cuatro mundos.</em></h2></div><a class="text-link" href="demos/experiencias/">Explorar el catálogo <span aria-hidden="true">↗</span></a></div>
         <div class="suite-preview-grid">
-          <a class="suite-preview-card suite-preview-card--coffee" href="demos/experiencias/cafe/"><span class="suite-art"><i></i></span><span class="suite-card-index">01 / HOSPITALITY</span><b>Aurea</b><span class="suite-card-foot">Café de especialidad <i aria-hidden="true">↗</i></span></a>
-          <a class="suite-preview-card suite-preview-card--technology" href="demos/experiencias/tecnologia/"><span class="suite-art"><i></i></span><span class="suite-card-index">02 / TECHNOLOGY</span><b>Nexus</b><span class="suite-card-foot">Diseño de producto <i aria-hidden="true">↗</i></span></a>
-          <a class="suite-preview-card suite-preview-card--winery" href="demos/experiencias/bodega/"><span class="suite-art"><i></i></span><span class="suite-card-index">03 / MENDOZA</span><b>Altura</b><span class="suite-card-foot">Bodega de autor · 18+ <i aria-hidden="true">↗</i></span></a>
-          <a class="suite-preview-card suite-preview-card--perfume" href="demos/experiencias/perfumeria/"><span class="suite-art"><i></i></span><span class="suite-card-index">04 / FRAGRANCE</span><b>Essenza</b><span class="suite-card-foot">Perfumería de autor <i aria-hidden="true">↗</i></span></a>
+          <a class="suite-preview-card suite-preview-card--coffee" href="demos/experiencias/cafe/"><span class="suite-art"><i></i></span><canvas class="suite-model-preview" data-model-preview="coffee" aria-hidden="true"></canvas><span class="suite-card-index">01 / HOSPITALITY</span><b>Aurea</b><span class="suite-card-foot">Café de especialidad <i aria-hidden="true">↗</i></span></a>
+          <a class="suite-preview-card suite-preview-card--technology" href="demos/experiencias/tecnologia/"><span class="suite-art"><i></i></span><canvas class="suite-model-preview" data-model-preview="technology" aria-hidden="true"></canvas><span class="suite-card-index">02 / TECHNOLOGY</span><b>Nexus</b><span class="suite-card-foot">Diseño de producto <i aria-hidden="true">↗</i></span></a>
+          <a class="suite-preview-card suite-preview-card--winery" href="demos/experiencias/bodega/"><span class="suite-art"><i></i></span><canvas class="suite-model-preview" data-model-preview="winery" aria-hidden="true"></canvas><span class="suite-card-index">03 / MENDOZA</span><b>Altura</b><span class="suite-card-foot">Bodega de autor · 18+ <i aria-hidden="true">↗</i></span></a>
+          <a class="suite-preview-card suite-preview-card--perfume" href="demos/experiencias/perfumeria/"><span class="suite-art"><i></i></span><canvas class="suite-model-preview" data-model-preview="perfume" aria-hidden="true"></canvas><span class="suite-card-index">04 / FRAGRANCE</span><b>Essenza</b><span class="suite-card-foot">Perfumería de autor <i aria-hidden="true">↗</i></span></a>
         </div>
       </div>
     </section>
@@ -183,6 +198,7 @@
 
   <footer><div class="container footer-row"><p>© 2027 Yoko · Mendoza, Argentina</p><a href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a></div></footer>
   <script src="js/main.js"></script>
-  <script type="module" src="js/scene.js?v=9bd53e1"></script>
+  <script src="js/cursor-effects.js"></script>
+  <script type="module" src="js/model-previews.js"></script>
 </body>
 </html>

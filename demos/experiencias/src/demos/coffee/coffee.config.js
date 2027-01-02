@@ -2,7 +2,7 @@ export default {
   id: "coffee", brand: "AUREA", category: "SPECIALTY COFFEE",
   hero: "Cada taza tiene un origen.",
   subhead: "Un recorrido cuidado, desde la cosecha hasta la taza.",
-  model: { kind: "coffee", url: "/public/models/coffe%20cup.glb", targetSize: 2.25, accent: "#c77b42" },
+  model: { kind: "coffee", url: "/public/models/coffecup.glb", targetSize: 2.25, accent: "#c77b42" },
   coin: { label: "AUREA", color: "#bd8b52" },
   sections: [
     { kicker: "ORIGEN", title: "Todo empieza en la tierra.", copy: "Cada región aporta un carácter propio. La historia empieza mucho antes de la taza.", align: "left" },

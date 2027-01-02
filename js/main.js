@@ -82,13 +82,15 @@ let filmReady = Boolean(filmVideo && filmVideo.readyState >= HTMLMediaElement.HA
 let filmPlaybackStarted = false;
 let filmPlaybackCompleted = false;
 let filmNeedsGesture = false;
+let filmScrollUnlocked = false;
+let filmScrollLockTimer = 0;
 
 function setVideoControl(playing) {
   if (!filmToggle || !filmToggleLabel) return;
   filmToggle.disabled = !filmReady;
   filmToggle.setAttribute('aria-label', filmFailed ? 'Video no disponible' : !filmReady ? 'Cargando video' : playing ? 'Pausar video' : filmNeedsGesture ? 'Tocar para reproducir video' : 'Reproducir video');
   filmToggleLabel.textContent = filmFailed ? 'Video no disponible' : !filmReady ? 'Cargando video…' : filmNeedsGesture ? 'Tocar para reproducir' : filmVideo?.ended ? 'Ver de nuevo' : playing ? 'Pausar' : 'Reproducir';
-  if (filmWatchNote) filmWatchNote.textContent = filmFailed ? 'No se pudo cargar el video' : !filmReady ? 'Cargando video…' : 'Completá el video para continuar';
+  if (filmWatchNote) filmWatchNote.textContent = filmFailed ? 'No se pudo cargar el video' : !filmReady ? 'Cargando video…' : 'Podés seguir después de 0,5 s';
   const icon = filmToggle.querySelector('[aria-hidden="true"]');
   if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
 }
@@ -116,6 +118,8 @@ function playFilm() {
 
 function leaveRequiredPlayback() {
   if (!filmBrowser) return;
+  window.clearTimeout(filmScrollLockTimer);
+  filmScrollUnlocked = true;
   filmBrowser.classList.remove('is-fullscreen');
   filmContent?.removeAttribute('role');
   filmContent?.removeAttribute('aria-modal');
@@ -127,23 +131,41 @@ function leaveRequiredPlayback() {
 function startRequiredPlayback() {
   if (filmPlaybackStarted || filmFailed || !filmBrowser || !filmContent || !filmVideo) return;
   filmPlaybackStarted = true;
+  filmScrollUnlocked = false;
   filmBrowser.classList.add('is-fullscreen');
   filmContent.setAttribute('role', 'dialog');
   filmContent.setAttribute('aria-modal', 'true');
-  filmContent.setAttribute('aria-label', 'Video obligatorio para continuar');
+  filmContent.setAttribute('aria-label', 'Video de presentación de Yoko');
   filmContent.setAttribute('tabindex', '-1');
   document.body.classList.add('video-lock');
+  filmScrollLockTimer = window.setTimeout(() => {
+    filmScrollUnlocked = true;
+    document.body.classList.remove('video-lock');
+  }, 500);
   if (filmToggle && !filmToggle.disabled) filmToggle.focus({ preventScroll: true });
   else filmContent.focus({ preventScroll: true });
   loadFilm();
   if (filmReady) playFilm();
 }
 
+function exitFullscreenOnScrollIntent() {
+  if (!filmScrollUnlocked || !filmBrowser?.classList.contains('is-fullscreen')) return;
+  leaveRequiredPlayback();
+}
+
+window.addEventListener('wheel', exitFullscreenOnScrollIntent, { passive: true });
+window.addEventListener('touchmove', exitFullscreenOnScrollIntent, { passive: true });
+window.addEventListener('keydown', (event) => {
+  if (['PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+    exitFullscreenOnScrollIntent();
+  }
+});
+
 filmVideo?.addEventListener('canplay', () => {
   filmReady = true;
   setVideoControl(!filmVideo.paused);
   if (filmPlaybackStarted && filmVideo.paused && !filmNeedsGesture) playFilm();
-  if (document.body.classList.contains('video-lock') && filmToggle) filmToggle.focus({ preventScroll: true });
+  if (!filmScrollUnlocked && document.body.classList.contains('video-lock') && filmToggle) filmToggle.focus({ preventScroll: true });
 });
 filmVideo?.addEventListener('play', () => {
   filmNeedsGesture = false;
@@ -176,7 +198,7 @@ filmToggle?.addEventListener('click', () => {
 });
 
 filmContent?.addEventListener('keydown', (event) => {
-  if (!document.body.classList.contains('video-lock') || event.key !== 'Tab') return;
+  if (!filmBrowser?.classList.contains('is-fullscreen') || event.key !== 'Tab') return;
   const focusable = [...filmContent.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
     .filter((element) => element.getClientRects().length > 0 && !element.inert);
   if (!focusable.length) {
