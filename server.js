@@ -65,4 +65,4 @@ http.createServer((request, response) => {
     'Content-Type': contentType
   });
   fs.createReadStream(filePath).pipe(response);
-}).listen(port, () => console.log(`LHE disponible en http://localhost:${port}`));
+}).listen(port, () => console.log(`Yoko disponible en http://localhost:${port}`));

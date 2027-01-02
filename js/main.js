@@ -1,6 +1,7 @@
 const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.nav-links');
 const nav = document.querySelector('.nav');
+const footerRow = document.querySelector('.footer-row');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileLayout = window.matchMedia('(max-width: 760px)');
 
@@ -45,20 +46,15 @@ form?.addEventListener('submit', (event) => {
   const data = new FormData(form);
   const subject = `Consulta web — ${data.get('negocio') || data.get('nombre')}`;
   const body = [
-    `Nombre: ${data.get('nombre')}`,
-    `Negocio: ${data.get('negocio') || 'No indicado'}`,
-    `Email: ${data.get('email')}`,
-    `WhatsApp: ${data.get('whatsapp') || 'No indicado'}`,
-    `Tipo de página: ${data.get('tipo')}`,
-    '',
-    'Proyecto:',
-    data.get('mensaje')
+    `Hola, soy ${data.get('nombre')} y trabajo en ${data.get('negocio')}.`,
+    `Necesito ${data.get('tipo')} porque ${data.get('mensaje')}.`,
+    `Mi teléfono es ${data.get('whatsapp') || 'No indicado'} y mi email es ${data.get('email')}.`
   ].join('\n');
   const composeUrl = new URL('https://mail.google.com/mail/');
   composeUrl.search = new URLSearchParams({
     view: 'cm',
     fs: '1',
-    to: 'lhe.desarrolloweb@gmail.com',
+    to: 'yokodesarrolloweb@gmail.com',
     su: subject,
     body
   }).toString();
@@ -104,7 +100,7 @@ function playFilm() {
     playback.catch((error) => {
       setVideoControl(false);
       if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-        console.error('No se pudo reproducir el video de LHE.', error);
+        console.error('No se pudo reproducir el video de Yoko.', error);
       }
     });
   }
@@ -151,7 +147,18 @@ if (filmVideo && 'IntersectionObserver' in window) {
 
 function updateScrollExperience() {
   framePending = false;
-  if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 20);
+  if (nav) {
+    const isScrolled = window.scrollY > 20;
+    nav.classList.toggle('is-scrolled', isScrolled);
+    if (isScrolled) {
+      const mobile = mobileLayout.matches;
+      const navHeight = nav.offsetHeight;
+      const normalTop = window.innerHeight - navHeight - (mobile ? 9 : 16);
+      const footerTop = footerRow?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+      const footerLimit = footerTop - navHeight - 16;
+      nav.style.setProperty('--nav-top', `${Math.max(0, Math.min(normalTop, footerLimit))}px`);
+    }
+  }
   if (!filmTrack || !filmBrowser) return;
 
   const travel = filmTrack.offsetHeight - window.innerHeight;

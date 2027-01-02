@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lhe.example/</loc></url>
-  <url><loc>https://lhe.example/demos/restaurante/</loc></url>
-  <url><loc>https://lhe.example/demos/cafeteria/</loc></url>
-  <url><loc>https://lhe.example/demos/barberia/</loc></url>
+  <url><loc>https://yoko.example/</loc></url>
+  <url><loc>https://yoko.example/demos/restaurante/</loc></url>
+  <url><loc>https://yoko.example/demos/cafeteria/</loc></url>
+  <url><loc>https://yoko.example/demos/barberia/</loc></url>
 </urlset>

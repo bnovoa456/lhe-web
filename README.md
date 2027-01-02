@@ -1,6 +1,6 @@
-# LHE
+# Yoko
 
-Sitio oficial de LHE, agencia de desarrollo web y soluciones digitales con demostraciones interactivas.
+Sitio oficial de Yoko, agencia de desarrollo web y soluciones digitales con demostraciones interactivas.
 
 ## Tecnologías
 
@@ -31,7 +31,7 @@ Abrir `http://localhost:8080`.
 
 ## Rutas
 
-- `/`: sitio principal de LHE
+- `/`: sitio principal de Yoko
 - `/demos/restaurante/`: demostración conceptual de restaurante
 - `/demos/cafeteria/`: demostración conceptual de cafetería
 - `/demos/barberia/`: demostración conceptual de barbería
@@ -46,4 +46,4 @@ El formulario principal abre el cliente de correo y no guarda datos. Para envío
 
 ## Publicación
 
-Ejecutar `npm run build` y publicar el contenido de `dist/` en Netlify, Vercel, GitHub Pages u otro hosting estático. Antes de publicar, reemplazar el dominio placeholder `lhe.example` en `sitemap.xml`, `robots.txt` y los metadatos sociales.
+Ejecutar `npm run build` y publicar el contenido de `dist/` en Netlify, Vercel, GitHub Pages u otro hosting estático. Antes de publicar, reemplazar el dominio placeholder `yoko.example` en `sitemap.xml`, `robots.txt` y los metadatos sociales.

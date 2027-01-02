@@ -24,9 +24,9 @@ for (const route of routes) {
   }
 }
 
-const sculpture = path.join(root, 'public', 'models', 'lhe-abstract-sculpture.glb');
+const sculpture = path.join(root, 'public', 'models', 'gold_dragon_coin_001_rag.glb');
 if (!fs.existsSync(sculpture)) {
-  console.error('Falta el modelo 3D: public/models/lhe-abstract-sculpture.glb');
+  console.error('Falta el modelo 3D: public/models/gold_dragon_coin_001_rag.glb');
   errors++;
 } else {
   const header = fs.readFileSync(sculpture).subarray(0, 4).toString('ascii');

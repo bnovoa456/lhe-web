@@ -6,10 +6,22 @@ const pointerFine = window.matchMedia('(pointer: fine)');
 if (canvas) {
   const fallback = (reason) => {
     document.body.classList.add('scene-fallback');
-    if (reason) console.warn('La escultura 3D no pudo iniciarse; se muestra el respaldo visual.', reason);
+    if (reason) console.warn('La moneda 3D no pudo iniciarse; se muestra el respaldo visual.', reason);
   };
 
   async function startScene() {
+    const modelUrl = new URL('../public/models/gold_dragon_coin_001_rag.glb', import.meta.url).href;
+    try {
+      const asset = await fetch(modelUrl, { method: 'HEAD' });
+      const type = asset.headers.get('content-type') || '';
+      if (!asset.ok || type.includes('text/html')) {
+        fallback();
+        return;
+      }
+    } catch {
+      fallback();
+      return;
+    }
     let THREE;
     let GLTFLoader;
     let DRACOLoader;
@@ -43,6 +55,9 @@ if (canvas) {
     const key = new THREE.DirectionalLight(0xf5f7ff, 3.2);
     key.position.set(-3, 5, 6);
     scene.add(key);
+    const goldLight = new THREE.DirectionalLight(0xffc568, 4.5);
+    goldLight.position.set(2.8, 3.6, 5);
+    scene.add(goldLight);
     const rim = new THREE.PointLight(0x2563ff, 48, 14, 2);
     rim.position.set(4, 1.2, -1.5);
     scene.add(rim);
@@ -77,7 +92,6 @@ if (canvas) {
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
     loader.setDRACOLoader(dracoLoader);
-    const modelUrl = new URL('../public/models/lhe-abstract-sculpture.glb', import.meta.url).href;
     loader.load(modelUrl, (gltf) => {
       const model = gltf.scene;
       const bounds = new THREE.Box3().setFromObject(model);
@@ -92,8 +106,9 @@ if (canvas) {
         item.receiveShadow = false;
         const materials = Array.isArray(item.material) ? item.material : [item.material];
         materials.forEach((material) => {
-          if ('metalness' in material) material.metalness = Math.max(material.metalness, 0.72);
-          if ('roughness' in material) material.roughness = Math.min(Math.max(material.roughness, 0.22), 0.38);
+          if ('metalness' in material) material.metalness = Math.min(material.metalness, 0.48);
+          if ('roughness' in material) material.roughness = Math.min(Math.max(material.roughness, 0.32), 0.5);
+          material.color.set(0xffd18a);
           material.needsUpdate = true;
         });
       });
