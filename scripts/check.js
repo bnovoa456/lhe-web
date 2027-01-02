@@ -2,7 +2,17 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const routes = ['index.html', 'demos/restaurante/index.html', 'demos/cafeteria/index.html', 'demos/barberia/index.html'];
+const routes = [
+  'index.html',
+  'demos/restaurante/index.html',
+  'demos/cafeteria/index.html',
+  'demos/barberia/index.html',
+  'demos/experiencias/index.html',
+  'demos/experiencias/cafe/index.html',
+  'demos/experiencias/tecnologia/index.html',
+  'demos/experiencias/bodega/index.html',
+  'demos/experiencias/perfumeria/index.html'
+];
 let errors = 0;
 
 for (const route of routes) {
@@ -24,17 +34,26 @@ for (const route of routes) {
   }
 }
 
-const sculpture = path.join(root, 'public', 'models', 'gold_dragon_coin_001_rag.glb');
-if (!fs.existsSync(sculpture)) {
-  console.error('Falta el modelo 3D: public/models/gold_dragon_coin_001_rag.glb');
-  errors++;
-} else {
-  const header = fs.readFileSync(sculpture).subarray(0, 4).toString('ascii');
+const models = [
+  'gold_dragon_coin_001_rag.glb',
+  'coffe cup.glb',
+  'aiphone_15_pro_-_low_poly_smartphone.glb',
+  'red_wine_bottle__black__gold_label.glb',
+  'perfume_bottle.glb'
+];
+for (const model of models) {
+  const file = path.join(root, 'public', 'models', model);
+  if (!fs.existsSync(file)) {
+    console.error(`Falta el modelo 3D: public/models/${model}`);
+    errors++;
+    continue;
+  }
+  const header = fs.readFileSync(file).subarray(0, 4).toString('ascii');
   if (header !== 'glTF') {
-    console.error('El archivo 3D no tiene una cabecera GLB válida.');
+    console.error(`El archivo 3D public/models/${model} no tiene una cabecera GLB válida.`);
     errors++;
   }
 }
 
 if (errors) process.exit(1);
-console.log(`Verificación OK: ${routes.length} rutas.`);
+console.log(`Verificación OK: ${routes.length} rutas y ${models.length} modelos GLB.`);

@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap");
+:root{font-family:"DM Sans",sans-serif;color:#f4f3ef;background:#080808;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#080808}
+button{font:inherit}
+.lhe-suite{min-height:100vh;overflow:clip;background:#080808;color:#f4f3ef}
+.lhe-suite__header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.lhe-suite__brand{font-size:24px;letter-spacing:-.09em;font-weight:700;color:inherit;text-decoration:none}
+.lhe-suite__brand span{font:10px "DM Mono";vertical-align:top;margin-left:4px}
+.lhe-suite__eyebrow,.lhe-kicker,.lhe-scroll-cue{font:10px "DM Mono",monospace;letter-spacing:.13em;color:#aaa}
+.lhe-catalog{padding:clamp(56px,9vw,130px) 5vw 100px}
+.lhe-catalog__intro{max-width:900px;margin-bottom:80px}
+.lhe-catalog__intro h1{font-size:clamp(48px,8vw,112px);line-height:.95;letter-spacing:-.075em;font-weight:500;margin:28px 0}
+.lhe-catalog__intro h1 i{font-family:"Playfair Display",serif;font-weight:500}
+.lhe-catalog__lead{max-width:440px;color:#aaa;line-height:1.7}
+.lhe-catalog__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.lhe-demo-card{min-width:0}
+.lhe-demo-card__surface{display:block;width:100%;padding:0;text-align:left;color:inherit;background:#151515;border:1px solid #ffffff17;cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s;transform-origin:center}
+.lhe-demo-card__surface:hover,.lhe-demo-card__surface:focus-visible{transform:translateY(-8px) scale(1.018);box-shadow:0 28px 70px #000a;border-color:#ffffff55;outline:none}
+.lhe-demo-card__visual{height:clamp(220px,32vw,430px);position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#6c5138 0,#292019 26%,#101010 65%)}
+.lhe-demo-card--technology .lhe-demo-card__visual{background:radial-gradient(circle at 50% 45%,#233f70,#10131a 65%)}
+.lhe-demo-card--winery .lhe-demo-card__visual{background:radial-gradient(circle at 50% 45%,#59302e,#171112 65%)}
+.lhe-demo-card--perfume .lhe-demo-card__visual{background:radial-gradient(circle at 50% 45%,#67533b,#171512 65%)}
+.lhe-demo-card__object{position:relative;width:32%;height:54%;border:1px solid #ffffff62;border-radius:22% 22% 27% 27%;box-shadow:inset -18px -14px 45px #0008,0 18px 45px #0009;transform:rotate(-8deg);background:linear-gradient(120deg,#ffffff70,#ffffff08 34%,#0009 80%);transition:transform .45s ease}
+.lhe-demo-card:hover .lhe-demo-card__object{transform:translateY(-8px) rotate(-5deg)}
+.lhe-demo-card__object i{position:absolute;top:12%;left:22%;width:56%;height:9%;border-radius:50%;background:#090909b8;box-shadow:inset 0 2px 5px #fff5}
+.lhe-demo-card__object--technology{width:25%;height:66%;border-radius:14% / 4%;background:linear-gradient(100deg,#090d14,#7189a7 18%,#0c1119 32%,#171e28 78%,#596b86)}
+.lhe-demo-card__object--technology i{top:9%;left:35%;width:30%;height:5%;background:#050607}
+.lhe-demo-card__object--winery{width:26%;height:68%;border-radius:18% 18% 14% 14%;background:linear-gradient(90deg,#10090b,#601f2a 24%,#160d0f 74%,#4d1821)}
+.lhe-demo-card__object--winery::before{position:absolute;top:-22%;left:34%;width:32%;height:25%;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#17130f,#9f8454,#251a12);content:""}
+.lhe-demo-card__object--winery i{top:48%;left:13%;width:74%;height:23%;border-radius:0;background:#b19763}
+.lhe-demo-card__object--perfume{width:37%;height:51%;border-radius:12% 12% 23% 23%;background:linear-gradient(105deg,#614b27,#e6cc91 23%,#917747 50%,#f4e0af 67%,#3e311c)}
+.lhe-demo-card__object--perfume::before{position:absolute;top:-24%;left:35%;width:30%;height:27%;border-radius:4px;background:linear-gradient(90deg,#4d3921,#dcc181,#594321);content:""}
+.lhe-demo-card__object--perfume i{top:40%;left:9%;width:82%;height:29%;border:1px solid #fff8;border-radius:0;background:#d7c39480}
+.lhe-demo-card__index,.lhe-demo-card__view{position:absolute;top:22px;font:10px "DM Mono";letter-spacing:.12em;color:#ffffffa8}
+.lhe-demo-card__index{left:22px}.lhe-demo-card__view{right:22px}
+.lhe-demo-card__copy{padding:25px 25px 22px}
+.lhe-demo-card__copy h2{font-size:clamp(25px,3vw,42px);letter-spacing:-.05em;font-weight:500;margin:13px 0 8px}
+.lhe-demo-card__copy p{color:#999;margin:0}
+.lhe-text-button{display:inline-block;border:0;background:none;color:inherit;padding:12px 0;cursor:pointer;font-size:12px;text-decoration:none}
+.lhe-experience__progress{position:fixed;z-index:20;top:0;right:0;left:0;height:2px;background:#ffffff15;pointer-events:none}
+.lhe-experience__progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:#6290ff;box-shadow:0 0 13px #2563ff}
+.lhe-text-button span{margin-left:8px}
+.lhe-primary-button{border:1px solid #eee;background:#eee;color:#111;padding:15px 22px;cursor:pointer;font-size:12px;letter-spacing:.03em}
+.lhe-preview-backdrop{position:fixed;inset:0;z-index:50;background:#000b;backdrop-filter:blur(12px);display:grid;place-items:center;padding:24px}
+.lhe-preview{position:relative;width:min(900px,100%);max-height:min(86vh,850px);overflow:auto;background:#121212;border:1px solid #ffffff25}
+.lhe-preview__close{position:sticky;float:right;top:12px;margin:12px 12px -48px 0;z-index:2;border:1px solid #ffffff55;border-radius:50%;width:38px;height:38px;background:#111;color:white;font-size:24px;cursor:pointer}
+.lhe-preview__art{position:relative;overflow:hidden;height:clamp(220px,42vw,480px);background:radial-gradient(circle at 50%,#6c5138,#151515 65%)}
+.lhe-preview__art--technology{background:radial-gradient(circle at 50%,#233f70,#10131a 65%)}
+.lhe-preview__art--winery{background:radial-gradient(circle at 50%,#59302e,#171112 65%)}
+.lhe-preview__art--perfume{background:radial-gradient(circle at 50%,#67533b,#171512 65%)}
+.lhe-preview__object{position:absolute;top:19%;left:50%;width:22%;height:62%;transform:translateX(-50%);border:1px solid #ffffff65;border-radius:20% 20% 25% 25%;background:linear-gradient(110deg,#fff8,#fff1 38%,#0009);box-shadow:inset -16px -10px 34px #0008,0 22px 42px #0009}
+.lhe-preview__object i{position:absolute;top:11%;left:25%;width:50%;height:9%;border-radius:50%;background:#080909c4}
+.lhe-preview__object--technology{width:17%;height:75%;border-radius:13% / 4%;background:linear-gradient(100deg,#0b1119,#7189a7 18%,#0c1018 36%,#273343 80%,#56677f)}
+.lhe-preview__object--technology i{top:7%;left:34%;width:32%;height:5%;background:#050607}
+.lhe-preview__object--winery{width:19%;height:69%;border-radius:18% 18% 14% 14%;background:linear-gradient(90deg,#10090b,#601f2a 24%,#160d0f 74%,#4d1821)}
+.lhe-preview__object--winery::before{position:absolute;top:-20%;left:34%;width:32%;height:23%;background:linear-gradient(90deg,#17130f,#9f8454,#251a12);content:""}
+.lhe-preview__object--winery i{top:47%;left:13%;width:74%;height:23%;border-radius:0;background:#b19763}
+.lhe-preview__object--perfume{width:27%;height:58%;top:25%;border-radius:12% 12% 23% 23%;background:linear-gradient(105deg,#614b27,#e6cc91 23%,#917747 50%,#f4e0af 67%,#3e311c)}
+.lhe-preview__object--perfume::before{position:absolute;top:-22%;left:35%;width:30%;height:25%;border-radius:4px;background:linear-gradient(90deg,#4d3921,#dcc181,#594321);content:""}
+.lhe-preview__object--perfume i{top:40%;left:9%;width:82%;height:29%;border:1px solid #fff8;border-radius:0;background:#d7c39480}
+.lhe-preview__body{padding:35px}
+.lhe-preview__body h2{font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.06em;margin:18px 0}
+.lhe-preview__body p{color:#aaa;max-width:500px;line-height:1.7;margin-bottom:28px}
+.lhe-experience{position:relative;min-height:100vh}
+.lhe-experience__topbar{position:fixed;z-index:10;top:0;left:0;right:0;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#08090be8,#08090b00)}
+.lhe-experience__stage{position:fixed;inset:0;z-index:0;opacity:.9;pointer-events:none}
+.lhe-experience__stage canvas{width:100%!important;height:100%!important}
+.lhe-experience__hero,.lhe-story,.lhe-experience__outro,.lhe-experience__topbar{position:relative;z-index:1}
+.lhe-experience__hero{min-height:100vh;padding:18vh 9vw 10vh;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.lhe-experience__hero h1{font-size:clamp(54px,10vw,145px);line-height:.88;letter-spacing:-.085em;font-weight:500;max-width:950px;margin:28px 0}
+.lhe-experience__hero p{max-width:370px;color:#c4c4c4;line-height:1.7}
+.lhe-scroll-cue{margin-top:65px}
+.lhe-story-panel{min-height:85vh;padding:10vh 9vw;display:flex;align-items:center}
+.lhe-story-panel--right{justify-content:flex-end;text-align:right}
+.lhe-story-panel__inner{max-width:440px;padding:30px;background:linear-gradient(90deg,#080808d9,#08080878);backdrop-filter:blur(3px)}
+.lhe-story-panel h2{font-size:clamp(38px,6vw,78px);line-height:.95;letter-spacing:-.07em;font-weight:500;margin:22px 0}
+.lhe-story-panel p{color:#bbb;line-height:1.75;max-width:360px}
+.lhe-story-panel--right p{margin-left:auto}
+.lhe-experience__outro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 8vw;background:linear-gradient(180deg,transparent,#080808 28%,#080808)}
+.lhe-experience__outro h2{font-size:clamp(42px,8vw,104px);letter-spacing:-.08em;line-height:.92;font-weight:500;max-width:1000px}
+.lhe-experience__outro p{font:11px "DM Mono";letter-spacing:.14em;color:#aaa;margin:15px 0 30px}
+.lhe-adult-note{max-width:440px;margin:-12px 0 22px;color:#aaa;font:11px/1.6 "DM Mono",monospace;letter-spacing:.03em}
+.lhe-model-loading,.lhe-model-fallback-label{display:block;padding:8px 11px;border:1px solid #ffffff25;background:#090a0cbd;color:#d6d9e0;font:10px "DM Mono",monospace;letter-spacing:.06em;white-space:nowrap}
+.lhe-webgl-fallback{height:100%;display:grid;place-items:center;color:#888}
+.lhe-demo-loading{display:grid;min-height:55vh;place-items:center;color:#bbb;font:11px "DM Mono",monospace;letter-spacing:.08em}
+.lhe-experience--coffee{background:#1a130f}.lhe-experience--technology{background:#080b12}.lhe-experience--winery{background:#160e0f}.lhe-experience--perfume{background:#17140f}
+@media(max-width:700px){
+ .lhe-suite__header{height:64px}.lhe-suite__eyebrow{font-size:8px}
+ .lhe-catalog{padding:60px 20px}.lhe-catalog__intro{margin-bottom:45px}
+ .lhe-catalog__grid{grid-template-columns:1fr;gap:18px}
+ .lhe-demo-card__visual{height:260px}
+ .lhe-experience__topbar{padding:12px 20px}.lhe-experience__topbar .lhe-kicker{display:none}
+ .lhe-experience__hero{padding:20vh 22px 8vh}.lhe-experience__hero h1{font-size:clamp(52px,16vw,88px)}
+ .lhe-story-panel{min-height:72vh;padding:8vh 20px;align-items:flex-end}
+ .lhe-story-panel--right{justify-content:flex-start;text-align:left}
+ .lhe-story-panel__inner{padding:20px;background:#0808089c}
+ .lhe-story-panel h2{font-size:clamp(42px,12vw,62px)}
+ .lhe-story-panel--right p{margin-left:0}
+ .lhe-experience__outro{padding:80px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .lhe-demo-card__surface:hover{transform:none}
+}

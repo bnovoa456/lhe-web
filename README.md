@@ -6,8 +6,10 @@ Sitio oficial de Yoko, agencia de desarrollo web y soluciones digitales con demo
 
 - HTML5 semántico y accesible
 - CSS responsive
-- JavaScript sin librerías
-- Node.js para el servidor local y scripts de build
+- React para el catálogo y las experiencias 3D
+- Three.js, React Three Fiber y Drei
+- GSAP ScrollTrigger sincronizado con Lenis
+- Node.js y Vite para desarrollo y build
 - Three.js y GSAP/ScrollTrigger para la escena 3D
 
 ## Requisitos
@@ -21,13 +23,13 @@ npm install
 npm start
 ```
 
-Abrir `http://localhost:8080`.
+Abrir `http://localhost:5173`.
 
 ## Comandos
 
-- `npm start`: inicia el sitio local.
+- `npm start`: inicia el sitio local con Vite.
 - `npm run build`: genera una copia desplegable en `dist/`.
-- `npm test`: verifica las rutas principales y metadatos básicos.
+- `npm test`: verifica las rutas, metadatos y modelos GLB.
 
 ## Rutas
 
@@ -35,10 +37,17 @@ Abrir `http://localhost:8080`.
 - `/demos/restaurante/`: demostración conceptual de restaurante
 - `/demos/cafeteria/`: demostración conceptual de cafetería
 - `/demos/barberia/`: demostración conceptual de barbería
+- `/demos/experiencias/`: catálogo de las cuatro experiencias 3D
+- `/demos/experiencias/cafe/`: café de especialidad
+- `/demos/experiencias/tecnologia/`: tecnología
+- `/demos/experiencias/bodega/`: bodega; experiencia informativa para mayores de 18 años
+- `/demos/experiencias/perfumeria/`: perfumería
 
 ## Agregar una demo
 
 Crear `demos/<nombre>/index.html`, `estilos.css` y `app.js`; enlazarla desde la portada y agregarla a `scripts/check.js` y `sitemap.xml`.
+
+Las experiencias interactivas están en `demos/experiencias/src/`. Las rutas React se compilan como páginas separadas mediante `vite.config.js`; el resto del sitio continúa con sus rutas estáticas.
 
 ## Formulario y variables
 
