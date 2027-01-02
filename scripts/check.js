@@ -34,6 +34,35 @@ for (const route of routes) {
   }
 }
 
+const homepagePath = path.join(root, 'index.html');
+const homepage = fs.readFileSync(homepagePath, 'utf8');
+const servicesIndex = homepage.indexOf('id="servicios"');
+const contactIndex = homepage.indexOf('id="contacto"');
+if (servicesIndex === -1 || contactIndex === -1 || servicesIndex > contactIndex) {
+  console.error('La sección de servicios debe aparecer antes del formulario de contacto.');
+  errors++;
+}
+
+const preloaderMarker = '<!-- YOKO_PRELOADER -->';
+const preloaderPartial = path.join(root, 'partials', 'yoko-preloader.html');
+const preloaderMarkup = fs.existsSync(preloaderPartial) ? fs.readFileSync(preloaderPartial, 'utf8') : '';
+if (
+  homepage.split(preloaderMarker).length !== 2
+  || !preloaderMarkup
+  || /\bid\s*=/.test(preloaderMarkup)
+  || !homepage.includes('css/yoko-preloader.css')
+  || !homepage.includes('js/yoko-preloader.js')
+) {
+  console.error('Falta la única marca de inserción o el parcial del preloader Yoko.');
+  errors++;
+}
+
+const aboutImage = path.join(root, 'public', 'images', 'web1.avif');
+if (!homepage.includes('src="public/images/web1.avif"') || !fs.existsSync(aboutImage)) {
+  console.error('Falta la nueva imagen web1 de la sección Nosotros.');
+  errors++;
+}
+
 const models = [
   'gold_dragon_coin_001_rag.glb',
   'coffecup.glb',

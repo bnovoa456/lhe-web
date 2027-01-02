@@ -24,6 +24,7 @@ npm start
 ```
 
 Abrir `http://localhost:5173`.
+No abras las páginas directamente con `file://`: las experiencias React y sus modelos 3D necesitan servirse por HTTP.
 
 ## Comandos
 
@@ -49,10 +50,12 @@ Crear `demos/<nombre>/index.html`, `estilos.css` y `app.js`; enlazarla desde la 
 
 Las experiencias interactivas están en `demos/experiencias/src/`. Las rutas React se compilan como páginas separadas mediante `vite.config.js`; el resto del sitio continúa con sus rutas estáticas.
 
+El preloader de la portada se mantiene como parcial en `partials/yoko-preloader.html`; `scripts/build.js` lo inserta en `dist/index.html`. Su progreso espera la carga inicial de imágenes, el video cuando comienza a cargarse y las vistas 3D que se inicien mientras el preloader está activo.
+
 ## Formulario y variables
 
 El formulario principal abre el cliente de correo y no guarda datos. Para envío automático se puede integrar un proveedor de formularios o endpoint propio mediante variables de entorno. No agregue secretos al frontend.
 
 ## Publicación
 
-Ejecutar `npm run build` y publicar el contenido de `dist/` en Netlify, Vercel, GitHub Pages u otro hosting estático. Antes de publicar, reemplazar el dominio placeholder `yoko.example` en `sitemap.xml`, `robots.txt` y los metadatos sociales.
+El workflow de GitHub Actions compila `dist/` y lo publica en GitHub Pages al hacer push a `main`. En la configuración del repositorio, seleccionar GitHub Actions como origen de publicación de Pages. Para otros hostings estáticos, ejecutar `npm run build` y publicar `dist/`. Antes de publicar, reemplazar el dominio placeholder `yoko.example` en `sitemap.xml`, `robots.txt` y los metadatos sociales.

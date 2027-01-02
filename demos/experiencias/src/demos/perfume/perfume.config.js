@@ -2,7 +2,7 @@ export default {
   id: "perfume", brand: "ESSENZA", category: "ARTISAN PERFUMERY",
   hero: "Lo invisible toma forma.",
   subhead: "Una composición sensorial que aparece capa por capa.",
-  model: { kind: "perfume", url: "/public/models/perfume_bottle.glb", targetSize: 2.5, accent: "#d0a65d" },
+  model: { kind: "perfume", url: `${import.meta.env.BASE_URL}public/models/perfume_bottle.glb`, targetSize: 2.5, accent: "#d0a65d" },
   coin: { label: "ESSENZA", color: "#c5a66b" },
   sections: [
     { kicker: "NOTAS DE SALIDA", title: "La primera impresión.", copy: "Notas luminosas que abren la composición y marcan su primera impresión.", align: "left" },

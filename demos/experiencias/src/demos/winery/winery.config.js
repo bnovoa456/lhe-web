@@ -2,7 +2,7 @@ export default {
   id: "winery", brand: "ALTURA", category: "SIGNATURE WINERY",
   hero: "Una historia marcada por el tiempo.",
   subhead: "De la tierra a la botella, cada detalle cuenta el origen.",
-  model: { kind: "winery", url: "/public/models/red_wine_bottle__black__gold_label.glb", targetSize: 2.6, accent: "#a53b3d" },
+  model: { kind: "winery", url: `${import.meta.env.BASE_URL}public/models/red_wine_bottle__black__gold_label.glb`, targetSize: 2.6, accent: "#a53b3d" },
   coin: { label: "ALTURA", color: "#c6a15b" },
   sections: [
     { kicker: "TERRITORIO", title: "El carácter de un lugar.", copy: "El paisaje, la altura y el clima definen el carácter de cada cosecha.", align: "left" },

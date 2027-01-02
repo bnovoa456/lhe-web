@@ -2,7 +2,7 @@ export default {
   id: "technology", brand: "NEXUS", category: "TECHNOLOGY / HARDWARE",
   hero: "Diseñado para lo que sigue.",
   subhead: "Ingeniería y precisión, pensadas desde cada ángulo.",
-  model: { kind: "technology", url: "/public/models/aiphone_15_pro_-_low_poly_smartphone.glb", targetSize: 2.5, accent: "#3c78ff" },
+  model: { kind: "technology", url: `${import.meta.env.BASE_URL}public/models/aiphone_15_pro_-_low_poly_smartphone.glb`, targetSize: 2.5, accent: "#3c78ff" },
   coin: { label: "NEXUS", color: "#9eabc1" },
   sections: [
     { kicker: "FORMA", title: "Cada línea tiene un propósito.", copy: "Una exploración de proporciones, materiales y decisiones de diseño.", align: "left" },

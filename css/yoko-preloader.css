@@ -1,0 +1,60 @@
+.yoko-preloader {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.yoko-preloader__canvas {
+  display: block;
+  width: min(72vw, 520px);
+  height: min(72vw, 520px);
+}
+
+.yoko-preloader__hud {
+  position: absolute;
+  bottom: clamp(28px, 6vh, 64px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, .55);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  user-select: none;
+  transform: translateX(-50%);
+}
+
+.yoko-preloader__percent {
+  color: #fff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.yoko-preloader.is-finishing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yoko-preloader.is-done {
+  z-index: -1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yoko-preloader {
+    transition: none;
+  }
+
+  .yoko-preloader__canvas {
+    opacity: .85;
+  }
+}

@@ -5,7 +5,7 @@ html{scroll-behavior:auto}
 body{margin:0;background:#080808}
 button{font:inherit}
 .lhe-suite{min-height:100vh;overflow:clip;background:#080808;color:#f4f3ef}
-.lhe-suite__header{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.lhe-suite__header{position:relative;z-index:10;height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
 .lhe-suite__brand{font-size:24px;letter-spacing:-.09em;font-weight:700;color:inherit;text-decoration:none}
 .lhe-suite__brand span{font:10px "DM Mono";vertical-align:top;margin-left:4px}
 .lhe-suite__eyebrow,.lhe-kicker,.lhe-scroll-cue{font:10px "DM Mono",monospace;letter-spacing:.13em;color:#aaa}
@@ -67,6 +67,7 @@ button{font:inherit}
 .lhe-experience__topbar{position:fixed;z-index:10;top:0;left:0;right:0;padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#08090be8,#08090b00)}
 .lhe-experience__stage{position:fixed;inset:0;z-index:0;opacity:.9;pointer-events:none}
 .lhe-experience__stage canvas{width:100%!important;height:100%!important}
+.lhe-experience__stage *{pointer-events:none}
 .lhe-experience__hero,.lhe-story,.lhe-experience__outro,.lhe-experience__topbar{position:relative;z-index:1}
 .lhe-experience__hero{min-height:100vh;padding:18vh 9vw 10vh;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
 .lhe-experience__hero h1{font-size:clamp(54px,10vw,145px);line-height:.88;letter-spacing:-.085em;font-weight:500;max-width:950px;margin:28px 0}

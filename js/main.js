@@ -64,6 +64,7 @@ form?.addEventListener('submit', (event) => {
 });
 
 const filmTrack = document.querySelector('.film-track');
+const filmSection = document.querySelector('#proyectos');
 const filmBrowser = document.querySelector('#film-browser');
 const filmContent = document.querySelector('.film-content');
 const filmLight = document.querySelector('#film-light');
@@ -128,8 +129,18 @@ function leaveRequiredPlayback() {
   document.body.classList.remove('video-lock');
 }
 
+function isFilmSectionVisible() {
+  if (!filmSection || !filmBrowser) return false;
+  const sectionBounds = filmSection.getBoundingClientRect();
+  const videoBounds = filmBrowser.getBoundingClientRect();
+  return sectionBounds.top < window.innerHeight
+    && sectionBounds.bottom > 0
+    && videoBounds.top < window.innerHeight
+    && videoBounds.bottom > 0;
+}
+
 function startRequiredPlayback() {
-  if (filmPlaybackStarted || filmFailed || !filmBrowser || !filmContent || !filmVideo) return;
+  if (filmPlaybackStarted || filmPlaybackCompleted || filmFailed || !isFilmSectionVisible() || !filmBrowser || !filmContent || !filmVideo) return;
   filmPlaybackStarted = true;
   filmScrollUnlocked = false;
   filmBrowser.classList.add('is-fullscreen');
@@ -217,17 +228,20 @@ filmContent?.addEventListener('keydown', (event) => {
   }
 });
 
-if (filmVideo && 'IntersectionObserver' in window) {
-  const playbackObserver = new IntersectionObserver((entries) => {
+if (filmSection && 'IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         loadFilm();
-      } else if (!filmVideo.paused && !filmPlaybackStarted) {
-        filmVideo.pause();
+      } else {
+        filmVideo?.pause();
+        if (filmBrowser?.classList.contains('is-fullscreen')) leaveRequiredPlayback();
+        filmPlaybackStarted = false;
+        filmScrollUnlocked = false;
       }
     });
-  }, { threshold: 0.2, rootMargin: '400px 0px' });
-  playbackObserver.observe(filmVideo);
+  }, { threshold: 0 });
+  sectionObserver.observe(filmSection);
 } else if (filmVideo) {
   loadFilm();
 }
@@ -289,6 +303,21 @@ function requestScrollUpdate() {
   framePending = true;
   window.requestAnimationFrame(updateScrollExperience);
 }
+
+function resetFilmForNavigation() {
+  filmVideo?.pause();
+  leaveRequiredPlayback();
+  filmPlaybackStarted = false;
+  filmScrollUnlocked = false;
+  filmNeedsGesture = false;
+}
+
+window.addEventListener('pagehide', resetFilmForNavigation);
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  resetFilmForNavigation();
+  requestScrollUpdate();
+});
 
 window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', requestScrollUpdate);

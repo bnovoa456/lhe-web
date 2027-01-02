@@ -158,6 +158,8 @@ function startPreviewObserver(selector, getKind) {
 
   const states = new Map();
   const create = async (canvas) => {
+    const id = states.get(canvas)?.id;
+    if (id) window.dispatchEvent(new CustomEvent('yoko:scene-start', { detail: { id } }));
     try {
       const preview = await createModelPreview(canvas, getKind(canvas), true);
       const state = states.get(canvas);
@@ -167,12 +169,14 @@ function startPreviewObserver(selector, getKind) {
       }
     } catch (error) {
       console.error(`No se pudo cargar la vista 3D (${getKind(canvas)}).`, error);
+    } finally {
+      if (id) window.dispatchEvent(new CustomEvent('yoko:scene-finish', { detail: { id } }));
     }
   };
 
   if (!('IntersectionObserver' in window)) {
-    elements.forEach((canvas) => {
-      states.set(canvas, { visible: true, preview: null });
+    elements.forEach((canvas, index) => {
+      states.set(canvas, { id: `model-preview-${index}`, visible: true, preview: null });
       create(canvas);
     });
     return;
@@ -192,8 +196,8 @@ function startPreviewObserver(selector, getKind) {
     });
   }, { rootMargin: '180px 0px' });
 
-  elements.forEach((canvas) => {
-    states.set(canvas, { visible: false, started: false, preview: null });
+  elements.forEach((canvas, index) => {
+    states.set(canvas, { id: `model-preview-${index}`, visible: false, started: false, preview: null });
     observer.observe(canvas);
   });
 }

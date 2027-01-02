@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 
+const base = process.env.GITHUB_PAGES === 'true' ? '/lhe-web/' : '/';
+
 export default defineConfig({
+  base,
   publicDir: false,
   esbuild: { jsx: 'automatic' },
   build: {
