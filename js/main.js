@@ -65,6 +65,7 @@ form?.addEventListener('submit', (event) => {
 
 const filmTrack = document.querySelector('.film-track');
 const filmBrowser = document.querySelector('#film-browser');
+const filmContent = document.querySelector('.film-content');
 const filmLight = document.querySelector('#film-light');
 const filmVideo = document.querySelector('#lhe-film');
 const filmToggle = document.querySelector('#film-toggle');
@@ -73,16 +74,21 @@ const filmProgress = document.querySelector('#film-progress');
 const filmProgressFill = document.querySelector('#film-progress-fill');
 const filmPercent = document.querySelector('#film-percent');
 const filmFinalCta = document.querySelector('#film-final-cta');
+const filmWatchNote = document.querySelector('#film-watch-note');
 let framePending = false;
 let displayedProgress = -1;
 let filmFailed = false;
 let filmReady = Boolean(filmVideo && filmVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA);
+let filmPlaybackStarted = false;
+let filmPlaybackCompleted = false;
+let filmNeedsGesture = false;
 
 function setVideoControl(playing) {
   if (!filmToggle || !filmToggleLabel) return;
   filmToggle.disabled = !filmReady;
-  filmToggle.setAttribute('aria-label', filmFailed ? 'Video no disponible' : !filmReady ? 'Cargando video' : playing ? 'Pausar video' : 'Reproducir video');
-  filmToggleLabel.textContent = filmFailed ? 'Video no disponible' : !filmReady ? 'Cargando video…' : filmVideo?.ended ? 'Ver de nuevo' : playing ? 'Pausar' : 'Reproducir';
+  filmToggle.setAttribute('aria-label', filmFailed ? 'Video no disponible' : !filmReady ? 'Cargando video' : playing ? 'Pausar video' : filmNeedsGesture ? 'Tocar para reproducir video' : 'Reproducir video');
+  filmToggleLabel.textContent = filmFailed ? 'Video no disponible' : !filmReady ? 'Cargando video…' : filmNeedsGesture ? 'Tocar para reproducir' : filmVideo?.ended ? 'Ver de nuevo' : playing ? 'Pausar' : 'Reproducir';
+  if (filmWatchNote) filmWatchNote.textContent = filmFailed ? 'No se pudo cargar el video' : !filmReady ? 'Cargando video…' : 'Completá el video para continuar';
   const icon = filmToggle.querySelector('[aria-hidden="true"]');
   if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
 }
@@ -95,9 +101,11 @@ function loadFilm() {
 function playFilm() {
   if (!filmVideo) return;
   loadFilm();
+  filmVideo.muted = true;
   const playback = filmVideo.play();
   if (playback) {
     playback.catch((error) => {
+      filmNeedsGesture = error.name === 'NotAllowedError';
       setVideoControl(false);
       if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
         console.error('No se pudo reproducir el video de Yoko.', error);
@@ -106,17 +114,54 @@ function playFilm() {
   }
 }
 
+function leaveRequiredPlayback() {
+  if (!filmBrowser) return;
+  filmBrowser.classList.remove('is-fullscreen');
+  filmContent?.removeAttribute('role');
+  filmContent?.removeAttribute('aria-modal');
+  filmContent?.removeAttribute('aria-label');
+  filmContent?.removeAttribute('tabindex');
+  document.body.classList.remove('video-lock');
+}
+
+function startRequiredPlayback() {
+  if (filmPlaybackStarted || filmFailed || !filmBrowser || !filmContent || !filmVideo) return;
+  filmPlaybackStarted = true;
+  filmBrowser.classList.add('is-fullscreen');
+  filmContent.setAttribute('role', 'dialog');
+  filmContent.setAttribute('aria-modal', 'true');
+  filmContent.setAttribute('aria-label', 'Video obligatorio para continuar');
+  filmContent.setAttribute('tabindex', '-1');
+  document.body.classList.add('video-lock');
+  if (filmToggle && !filmToggle.disabled) filmToggle.focus({ preventScroll: true });
+  else filmContent.focus({ preventScroll: true });
+  loadFilm();
+  if (filmReady) playFilm();
+}
+
 filmVideo?.addEventListener('canplay', () => {
   filmReady = true;
   setVideoControl(!filmVideo.paused);
+  if (filmPlaybackStarted && filmVideo.paused && !filmNeedsGesture) playFilm();
+  if (document.body.classList.contains('video-lock') && filmToggle) filmToggle.focus({ preventScroll: true });
 });
-filmVideo?.addEventListener('play', () => setVideoControl(true));
+filmVideo?.addEventListener('play', () => {
+  filmNeedsGesture = false;
+  setVideoControl(true);
+});
 filmVideo?.addEventListener('pause', () => setVideoControl(false));
-filmVideo?.addEventListener('ended', () => setVideoControl(false));
+filmVideo?.addEventListener('ended', () => {
+  setVideoControl(false);
+  filmPlaybackCompleted = true;
+  leaveRequiredPlayback();
+  requestScrollUpdate();
+});
 filmVideo?.addEventListener('error', () => {
   filmReady = false;
   filmFailed = true;
   setVideoControl(false);
+  leaveRequiredPlayback();
+  requestScrollUpdate();
   console.error('No se pudo cargar public/videos/videoparaanimacion.mp4.', filmVideo.error);
 });
 
@@ -130,12 +175,32 @@ filmToggle?.addEventListener('click', () => {
   }
 });
 
+filmContent?.addEventListener('keydown', (event) => {
+  if (!document.body.classList.contains('video-lock') || event.key !== 'Tab') return;
+  const focusable = [...filmContent.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+    .filter((element) => element.getClientRects().length > 0 && !element.inert);
+  if (!focusable.length) {
+    event.preventDefault();
+    filmContent.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && (document.activeElement === first || document.activeElement === filmContent)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === filmContent)) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
 if (filmVideo && 'IntersectionObserver' in window) {
   const playbackObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         loadFilm();
-      } else if (!filmVideo.paused) {
+      } else if (!filmVideo.paused && !filmPlaybackStarted) {
         filmVideo.pause();
       }
     });
@@ -161,10 +226,11 @@ function updateScrollExperience() {
   }
   if (!filmTrack || !filmBrowser) return;
 
+  const trackBounds = filmTrack.getBoundingClientRect();
   const travel = filmTrack.offsetHeight - window.innerHeight;
   const progress = travel > 0
-    ? Math.min(1, Math.max(0, -filmTrack.getBoundingClientRect().top / travel))
-    : 0;
+    ? Math.min(1, Math.max(0, -trackBounds.top / travel))
+    : Math.min(1, Math.max(0, (window.innerHeight - trackBounds.top) / (window.innerHeight + trackBounds.height)));
   const percentage = Math.round(progress * 100);
 
   if (percentage !== displayedProgress) {
@@ -174,7 +240,9 @@ function updateScrollExperience() {
     if (filmPercent) filmPercent.textContent = `${String(percentage).padStart(2, '0')}%`;
   }
 
-  const showFinalCta = reduceMotion.matches || mobileLayout.matches || progress >= 0.84;
+  if (percentage === 100) startRequiredPlayback();
+
+  const showFinalCta = filmPlaybackCompleted || filmFailed;
   filmFinalCta?.classList.toggle('is-visible', showFinalCta);
   filmFinalCta?.setAttribute('aria-hidden', String(!showFinalCta));
   if (filmFinalCta) filmFinalCta.inert = !showFinalCta;
